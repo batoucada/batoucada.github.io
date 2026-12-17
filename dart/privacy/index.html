@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy &mdash; Dart</title>
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+  <meta name="description" content="Privacy Policy for Dart, an Android remote for Dreame robot vacuums." />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --deep: #0B0E14;
+      --surface: #161B26;
+      --border: #222939;
+      --violet: #B388FF;
+      --lilac: #E1D1FF;
+      --text: #E3E7EF;
+      --text-muted: #A3ABBC;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--deep);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px;
+      background: rgba(11, 14, 20, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.2rem; font-weight: 700; letter-spacing: 2px;
+      color: var(--text); text-decoration: none;
+    }
+    .nav-logo img { width: 30px; height: 30px; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--violet); }
+    main { max-width: 720px; margin: 0 auto; padding: 108px 24px 60px; }
+    h1 { font-size: 2.1rem; font-weight: 750; margin-bottom: 8px; }
+    .updated { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 40px; }
+    h2 { font-size: 1.15rem; font-weight: 700; color: var(--violet); margin: 36px 0 10px; }
+    p { color: var(--text-muted); margin-bottom: 14px; }
+    ul { color: var(--text-muted); margin: 0 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--violet); }
+    strong { color: var(--text); font-weight: 650; }
+    code { color: var(--lilac); font-size: 0.9em; }
+
+    footer { text-align: center; padding: 32px 24px; color: var(--text-muted); font-size: 0.84rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--violet); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      main { padding: 88px 16px 40px; }
+      h1 { font-size: 1.7rem; }
+      .nav-logo .wordmark { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="../" class="nav-logo">
+      <img src="../icon.svg" alt="Dart icon" /><span class="wordmark">DART</span>
+    </a>
+    <div class="nav-links">
+      <a href="../">Home</a>
+      <a href="./">Privacy</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: December 18, 2026</p>
+
+    <p>Batoucada (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) built Dart, an Android
+       remote for Dreame robot vacuums on your own local network. This page explains what the app does
+       and does not do with your information.</p>
+
+    <h2>Information we collect</h2>
+    <p><strong>None.</strong> Dart does not send us anything. It has no analytics, no crash reporting,
+       no advertising SDK and no account of ours. We have no servers and receive nothing from your
+       device.</p>
+
+    <h2>Signing in to Xiaomi</h2>
+    <p>Each vacuum has a local encryption key (its &ldquo;token&rdquo;), and the only place that key
+       can be read is the Xiaomi Home account the vacuum is registered to. Dart therefore asks you to
+       sign in to Xiaomi <strong>once</strong>:</p>
+    <ul>
+      <li>Dart opens <strong>Xiaomi&rsquo;s own sign-in page</strong> in your browser (or shows a QR
+          code you can scan with Xiaomi Home on another phone). You type your password there, on
+          Xiaomi&rsquo;s site. <strong>Dart never sees your password.</strong></li>
+      <li>When you have signed in, Xiaomi hands Dart a session for its device API. Dart uses it to
+          read your device list, keeps only the vacuum&rsquo;s name, model, device id, local IP
+          address and token, and then <strong>discards the session</strong>. It is never written to
+          storage.</li>
+      <li>These requests go directly from your phone to Xiaomi&rsquo;s servers
+          (<code>account.xiaomi.com</code>, <code>api.io.mi.com</code>), under Xiaomi&rsquo;s own
+          privacy policy. Nothing passes through us.</li>
+    </ul>
+
+    <h2>Network communication with the vacuum</h2>
+    <p>After that sign-in, Dart talks only to your vacuum, on your local network, with Xiaomi&rsquo;s
+       miIO protocol (UDP port 54321), every message encrypted with the vacuum&rsquo;s own token. To
+       find the vacuum again if its address has changed, Dart broadcasts a short &ldquo;hello&rdquo;
+       on your local network and recognises the vacuum by its device id. What travels between phone
+       and robot is control commands and the robot&rsquo;s status: battery, state, suction level.</p>
+    <p>Dart declares a single permission, <strong><code>INTERNET</code></strong>, at the
+       <code>normal</code> protection level, so it never prompts you. Android requires it to open any
+       network socket, including one that never leaves your home network. Dart declares
+       <strong>no location, Bluetooth, storage or contacts permission</strong>.</p>
+
+    <h2>Data stored on your device</h2>
+    <p>Dart stores one record: the vacuum it drives (name, model, device id, local IP address and
+       token). It is <strong>encrypted with AES-GCM under a key held in the Android Keystore</strong>,
+       which cannot be exported from the phone, and the app opts out of Android backups, so the record
+       never leaves your device. &ldquo;Forget this vacuum&rdquo; in the app deletes it, as does
+       uninstalling Dart or clearing its data from Android settings.</p>
+
+    <h2>Third-party services</h2>
+    <p>Dart integrates no third-party SDK that collects data. Its libraries (AndroidX, Jetpack
+       Compose, Kotlin coroutines) run locally and none of them phones home. The only third-party
+       service involved is Xiaomi&rsquo;s sign-in and device list, used once as described above.</p>
+
+    <h2>Children&rsquo;s privacy</h2>
+    <p>Dart is a remote control for a home appliance and is not directed at children. We do not
+       knowingly collect information from anyone, of any age, because we collect nothing at all.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page
+       with an updated revision date. We encourage you to review this page periodically.</p>
+
+    <h2>Contact us</h2>
+    <p>If you have any questions or suggestions about this Privacy Policy, do not hesitate to
+       contact us at <a href="mailto:contact@batoucada.fr">contact@batoucada.fr</a>.</p>
+  </main>
+
+  <footer>
+    &copy; 2026 Batoucada. All rights reserved. &middot;
+    <a href="../">Home</a>
+    <br /><br />
+    Dreame is a trademark of Dreame Technology. Xiaomi and Mi Home are trademarks of Xiaomi Inc.
+    Dart is an independent third-party application with no affiliation with Dreame or Xiaomi.
+  </footer>
+
+</body>
+</html>
