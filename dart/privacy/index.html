@@ -108,12 +108,16 @@
     <h2>Network communication with the vacuum</h2>
     <p>After that sign-in, Dart talks only to your vacuum, on your local network, with Xiaomi&rsquo;s
        miIO protocol (UDP port 54321), every message encrypted with the vacuum&rsquo;s own token. To
-       find the vacuum again if its address has changed, Dart broadcasts a short &ldquo;hello&rdquo;
-       on your local network and recognises the vacuum by its device id. What travels between phone
+       find the vacuum again if its address has changed, Dart sends a short &ldquo;hello&rdquo; to
+       its last known address and as a broadcast on your local network and, if nothing answers, to
+       each address of your local network in turn; it recognises the vacuum by its device id and
+       ignores every other answer. Nothing about the other devices on your network is kept. What travels between phone
        and robot is control commands and the robot&rsquo;s status: battery, state, suction level.</p>
-    <p>Dart declares a single permission, <strong><code>INTERNET</code></strong>, at the
-       <code>normal</code> protection level, so it never prompts you. Android requires it to open any
-       network socket, including one that never leaves your home network. Dart declares
+    <p>Dart declares two permissions, <strong><code>INTERNET</code></strong> and
+       <strong><code>ACCESS_NETWORK_STATE</code></strong>, both at the <code>normal</code> protection
+       level, so they never prompt you. Android requires the first to open any network socket,
+       including one that never leaves your home network; the second only tells Dart which local
+       network the phone is on, so it knows which addresses to look at. Dart declares
        <strong>no location, Bluetooth, storage or contacts permission</strong>.</p>
 
     <h2>Data stored on your device</h2>
