@@ -75,9 +75,11 @@
       font-weight: 650; font-size: 0.98rem; text-decoration: none;
       transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
     }
-    .cta.soon {
-      border: 1px dashed var(--violet); color: var(--violet); cursor: default;
+    .cta.primary {
+      background: var(--violet); color: #1C0B3A;
+      box-shadow: 0 4px 22px rgba(179, 136, 255, 0.26);
     }
+    .cta.primary:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(179, 136, 255, 0.4); }
     .cta.ghost { border: 1px solid var(--border); color: var(--text); }
     .cta.ghost:hover { background: var(--surface); transform: translateY(-2px); }
 
@@ -166,7 +168,9 @@
       to the vacuum directly over your own Wi-Fi: phone to robot, with no cloud in the loop.
     </p>
     <div class="cta-row">
-      <span class="cta soon">Coming soon to Google Play</span>
+      <a href="https://play.google.com/store/apps/details?id=fr.batoucada.dart.app" class="cta primary">
+        Get it on Google Play &rarr;
+      </a>
       <a href="privacy/" class="cta ghost">Privacy</a>
     </div>
   </section>
